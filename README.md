@@ -1,15 +1,17 @@
-- [ВНИМАНИЕ: minor release 2.1.7](#внимание-minor-release-217)
+- [ВНИМАНИЕ: minor release 2.1.8](#внимание-minor-release-218)
 - [Быстрый старт](#быстрый-старт)
 - [Структура репозитория](#структура-репозитория)
 - [Поддерживаемые ресурсы](#поддерживаемые-ресурсы)
 - [Обратная связь](#обратная-связь)
 
-## ВНИМАНИЕ: minor release 2.1.7
+## ВНИМАНИЕ: minor release 2.1.8
 
-**Вышел релиз провайдера 2.1.7 (minor update).
-Внимательно ознакомьтесь с [release note](https://github.com/cloud-ru/evo-terraform/blob/main/releases/2.1.7.md)!**
+**Вышел релиз провайдера 2.1.8 (minor update).
+Внимательно ознакомьтесь с [release note](https://github.com/cloud-ru/evo-terraform/blob/main/releases/2.1.8.md)!**
 
 > **Важно!** Минимальные поддерживаемые версии - Terraform v1.7.0 и OpenTofu v1.12.0. В более ранних версиях есть ошибка, из-за которой некоторые сценарии миграции и импорта, включая генерацию манифеста, могут завершаться некорректно. Начиная с указанных версий ошибка исправлена.
+
+> **Важно!** С 1 марта 2027 года поддержка Terraform-провайдера версии 1.x.x будет прекращена. Перейдите на версию 2.x.x, используя [инструкцию по миграции](https://cloud.ru/docs/terraform-evolution/ug/topics/guides/migration).
 
 Документация из директорий ``guides`` и ``troubleshooting`` находится в разделах [Инструкции](https://cloud.ru/docs/terraform-evolution/ug/topics/guides?source-platform=Evolution) и [Решение проблем](https://cloud.ru/docs/terraform-evolution/ug/topics/troubleshooting?source-platform=Evolution) на официальном сайте Cloud.ru
 
@@ -50,6 +52,7 @@
 | Managed Trino | Система для выполнения SQL-запросов |
 | Managed BI | Сервис бизнес аналитики |
 | Managed Clickhouse | Управляемая СУБД |
+| Managed Airflow| Сервис управления и оркестрации рабочих процессов |
 
 Полный список поддерживаемых ресурсов и датасорсов — в папке [reference](reference/).
 
