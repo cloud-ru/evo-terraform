@@ -7,9 +7,9 @@
 
 ```terraform
 data "cloudru_evolution_compute_interface_collection" "datasource_interface" {
-  project_id = "6942d87f-45ff-41c1-8aa2-297ca1c6b3aa"
-  page_size  = 66913525697641655
-  filter     = "96f14531-df79-4644-b628-8fac24650e0b"
+  project_id = "ca2a8ad3-94c9-4603-bf85-672c1a3a9853"
+  page_size  = 6008032442134593078
+  filter     = "213cccef-f4a5-468e-83db-36bbba173c07"
   # Позволяет переопределить дефолтный таймаут провайдера для определенного метода. Если нужно указать бесконечный таймаут, то нужно указать например 0s, тогда таймаута не будет.
   timeouts {
     read = "10m"
@@ -61,7 +61,7 @@ Read-Only:
 - `name` (String) Название интерфейса.
 - `primary` (Boolean) Признак основного сетевого интерфейса.
 - `project_id` (String) Идентификатор проекта.
-- `security_groups` (Attributes List) Параметры групп безопасности. (see [below for nested schema](#nestedatt--interfaces--security_groups))
+- `security_groups` (Attributes Set) Параметры групп безопасности. (see [below for nested schema](#nestedatt--interfaces--security_groups))
 - `status` (String) Статус интерфейса.
 - `subnet` (Attributes) Параметры подсети. (see [below for nested schema](#nestedatt--interfaces--subnet))
 - `type` (String) Тип интерфейса, определяемый параметрами подсети и виртуальной машины. В публичном API доступны следующие типы: INTERFACE_TYPE_DIRECT_IP, INTERFACE_TYPE_REGULAR. Внутри системы поддерживаются дополнительные типы для системных и сервисных объектов.

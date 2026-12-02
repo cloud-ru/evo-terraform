@@ -9,10 +9,12 @@
 resource "cloudru_evolution_kafka_user" "resource_user" {
   name = "some_user-1"
   roles = {
-    value = ["41dc034e-a9e8-420e-94cc-248cf0a29415", "843643a9-2182-410b-b13d-2f866d0a51d4", "e3faabe7-f2d8-4324-b838-ae7dcace245f", "2b12aa46-57c0-4174-a3a5-8cccae0f4fd4", "a244f4c6-c42d-4b91-ab9b-2169b67efda4", "7f31355b-53d9-4044-a9b8-07d7de5506be", "cd7774ce-1844-4ce9-a6df-34d77120388a", "81be1c5b-30ac-4ab0-bc20-69a45fb2413c", "9d6e9189-edcc-4de5-a06d-f069eac7eab0", "145e6a7d-8274-41c1-b9b9-910ea1b3f13a"]
+    value = ["6446c202-6224-45f2-81ec-a2ce8eb2e152", "b3407043-a24a-4c90-9ccf-934354b3bfdc", "8e9ae66d-21d7-4337-bc16-be69bc05b740", "0aece816-e1ed-45c5-b0a1-1de4afd7c931", "87572cbe-4260-4757-a2cd-f6cd591fe2f7", "750da010-a024-4777-b5dd-dbd4a44bfd21", "31d8e442-42c4-4b14-b025-4dbbb1554f02", "7fbe9dfe-21d0-45fa-bca4-494c0c790a6a", "ac8a4b23-cb36-44f9-8ec3-8697ae89fe67", "62a65988-4960-414d-87ed-1b10f88d27d9"]
   }
   cluster_id = "00000000-0000-0000-0000-000000000000"
-  password   = "some_pass"
+  # Поле обязательно при создании. В схеме оно опциональное только для корректной
+  # генерации конфигурации при импорте ресурса.
+  password = "some_pass"
   # Позволяет переопределить дефолтный таймаут провайдера для определенного метода. Если нужно указать бесконечный таймаут, то нужно указать например 0s, тогда таймаута не будет.
   timeouts {
     create = "60m"
@@ -34,10 +36,10 @@ resource "cloudru_evolution_kafka_user" "resource_user" {
 
 - `cluster_id` (String) Идентификатор кластера.
 - `name` (String) Имя пользователя.
-- `password` (String, Sensitive) Пароль.
 
 ### Optional
 
+- `password` (String, Sensitive) Пароль. Значение обязательно при создании ресурса; при импорте его можно не указывать.
 - `roles` (Attributes) Список ролей, назначенных пользователю. Если список пуст, пользователь не может выполнять никакие действия. (see [below for nested schema](#nestedatt--roles))
 - `timeouts` (Block, Optional) (see [below for nested schema](#nestedblock--timeouts))
 
@@ -64,3 +66,13 @@ Optional:
 ### Cluster ID
 
 Нужное значение для идентификатора кластера (``cluster_id``) можно получить из поля ``clusters.id`` с помощью датасорса ``cloudru_evolution_kafka_cluster_collection``.
+
+## Пароль при создании и импорте
+
+Поле `password` обязательно при создании ресурса. В схеме провайдера оно
+объявлено опциональным только для корректной генерации конфигурации при импорте.
+При создании без `password` провайдер вернёт ошибку до обращения к API.
+
+При импорте пароль указывать не нужно: API не возвращает его значение.
+Если в сгенерированной конфигурации есть строка `password = null # sensitive`,
+её можно удалить.

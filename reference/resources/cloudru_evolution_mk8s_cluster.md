@@ -128,6 +128,7 @@ resource "cloudru_evolution_mk8s_cluster" "resource_cluster" {
 - `logging_service` (Attributes) Параметры логирования событий компонентов кластера. (see [below for nested schema](#nestedatt--logging_service))
 - `monitoring_service` (Attributes) Параметры мониторинга компонентов кластера. (see [below for nested schema](#nestedatt--monitoring_service))
 - `release_channel` (String) Релизный канал, на который подписан кластер.
+- `tags` (Set of String) Идентификаторы тегов Resource Manager. Пустое множество снимает все теги.
 - `timeouts` (Block, Optional) (see [below for nested schema](#nestedblock--timeouts))
 
 ### Read-Only
@@ -423,3 +424,13 @@ Read-Only:
 ### KEK ID
 
 Нужное значение для ключа шифрования (``key_management_service.kek_id``) можно получить в консоли сервиса управления ключами или через его API. Проверьте проект ключа и права сервисного аккаунта кластера.
+
+## Теги
+
+В `tags` укажите ID существующих тегов Resource Manager. Их можно получить из поля `tags.id` датасорса `cloudru_evolution_resource_manager_tag_collection`.
+
+Если аргумент опущен, Terraform читает привязки к кластеру и сохраняет их в state. Если задано множество ID, Terraform приводит привязки к этому набору. Значение `tags = []` снимает все теги с кластера.
+
+При назначении тега с ключом, который уже есть у ресурса, Resource Manager может заменить существующую привязку. Если в `tags` указаны ID двух тегов с одинаковым ключом, следующий `terraform plan` может снова предложить добавить отсутствующий тег. Чтобы сохранить обе привязки, используйте теги с разными ключами.
+
+Resource Manager отклоняет смену ключа тега, пока он привязан к ресурсу. Создайте тег с новым ключом и замените старый ID на новый в `tags`.

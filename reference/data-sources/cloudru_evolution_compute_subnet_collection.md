@@ -7,10 +7,10 @@
 
 ```terraform
 data "cloudru_evolution_compute_subnet_collection" "datasource_subnet" {
-  project_id = "b0f08319-f9dc-4286-aacc-6d2bee7b66f7"
-  page_size  = 2288410419054545220
-  filter     = "44c4fa5b-be86-4183-a46a-8aa570a024dd"
-  order_by   = "6f83b559-8d50-457d-9d23-a1d5f1252a68"
+  project_id = "e0dfc0fe-a094-4947-95a2-6f697258da3c"
+  page_size  = 2882930937735832664
+  filter     = "55229110-ae7f-4b68-8a6b-b45a13ad59ae"
+  order_by   = "1abfd647-1aaf-47c4-a5ba-0d1b9083b397"
   # Позволяет переопределить дефолтный таймаут провайдера для определенного метода. Если нужно указать бесконечный таймаут, то нужно указать например 0s, тогда таймаута не будет.
   timeouts {
     read = "10m"
@@ -73,7 +73,7 @@ Read-Only:
 
 Read-Only:
 
-- `value` (List of String) The repeated string value.
+- `value` (Set of String) The repeated string value.
 
 
 <a id="nestedatt--subnets--zone"></a>

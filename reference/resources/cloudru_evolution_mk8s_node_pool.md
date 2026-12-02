@@ -98,6 +98,7 @@ resource "cloudru_evolution_mk8s_node_pool" "resource_node_pool" {
 - `labels` (Attributes) Набор меток (labels), применяемых к узлам в группе. (see [below for nested schema](#nestedatt--labels))
 - `remote_access` (Attributes) Конфигурация удаленного доступа к виртуальной машине в группе. (see [below for nested schema](#nestedatt--remote_access))
 - `taints` (Attributes) Список ограничений (taints), применяемых к узлам в группе. (see [below for nested schema](#nestedatt--taints))
+- `tags` (Set of String) Идентификаторы тегов Resource Manager. Пустое множество снимает все теги.
 - `timeouts` (Block, Optional) (see [below for nested schema](#nestedblock--timeouts))
 
 ### Read-Only
@@ -320,3 +321,13 @@ Read-Only:
 ### SSH key ID
 
 Нужное значение для SSH-ключа (``remote_access.ssh_key_id``) можно получить в разделе управления SSH-ключами консоли или через API. Указывается ID зарегистрированного ключа.
+
+## Теги
+
+В `tags` укажите ID существующих тегов Resource Manager из проекта родительского кластера. Их можно получить из поля `tags.id` датасорса `cloudru_evolution_resource_manager_tag_collection`.
+
+Явно заданный набор задаёт все привязки к ресурсу. Значение `tags = []` снимает все привязки. Чтобы Terraform начал управлять тегами импортированного ресурса, задайте `tags` в конфигурации.
+
+При назначении тега с ключом, который уже есть у ресурса, Resource Manager может заменить существующую привязку. Если в `tags` указаны ID двух тегов с одинаковым ключом, следующий `terraform plan` может снова предложить добавить отсутствующий тег. Чтобы сохранить обе привязки, используйте теги с разными ключами.
+
+Resource Manager отклоняет смену ключа тега, пока он привязан к ресурсу. Создайте тег с новым ключом и замените старый ID на новый в `tags`.

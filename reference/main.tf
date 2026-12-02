@@ -5,7 +5,7 @@ terraform {
       # Если вы используете dev_overrides в .terraformc, то полное имя
       # провайдера будет cloud.ru/cloudru/cloud
       source  = "cloudru/cloud"
-      version = "2.1.7"
+      version = "2.1.8"
     }
   }
 }
@@ -35,6 +35,10 @@ provider "cloudru" {
   # Если пути не заданы ни здесь, ни в окружении, используются системные CA,
   # клиентский сертификат не требуется.
   # Пути указываются на машине, где запускается Terraform; файлы должны быть в PEM.
+  # Файлы сертификатов: не более 1 МиБ, только блоки CERTIFICATE и пробельные разделители.
+  # Приватный ключ: не более 64 КиБ. Используйте обычные файлы.
+  # Клиентский сертификат должен действовать на момент настройки провайдера.
+  # Ограничьте доступ к приватному ключу (например, chmod 600 на Linux/macOS).
   # CA дополняет системные доверенные сертификаты.
   # ca_cert_file = "/etc/cloudru/ca.pem"
 
@@ -113,7 +117,7 @@ provider "cloudru" {
 
     # BI
     bi_endpoint = "dataplatform.api.cloud.ru:443"
-    
+
     # Data Platform
     dataplatform_endpoint = "dataplatform.api.cloud.ru:443"
     # ===
